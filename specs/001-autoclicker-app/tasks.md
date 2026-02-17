@@ -22,17 +22,17 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create Rust project with Cargo.toml including egui and windows dependencies
-- [ ] T002 Setup basic src/main.rs with egui application skeleton
-- [ ] T003 Add rust-toolchain.toml for version pinning
+- [X] T001 Create Rust project with Cargo.toml including egui and windows dependencies
+- [X] T002 Setup basic src/main.rs with egui application skeleton
+- [X] T003 Add rust-toolchain.toml for version pinning
 
 ## Phase 2: Foundational (Prerequisites for All Stories)
 
 **Purpose**: Core data models and mouse operations
 
-- [ ] T004 Define Configuration and AutoclickerState structs in src/models.rs
-- [ ] T005 Implement mouse position monitoring and click simulation in src/mouse.rs
-- [ ] T006 Add unit tests for data models in tests/models.rs
+- [X] T004 Define Configuration and AutoclickerState structs in src/models.rs
+- [X] T005 Implement mouse position monitoring and click simulation in src/mouse.rs
+- [X] T006 Add unit tests for data models in tests/models.rs
 
 ## Phase 3: User Story 1 - Configure and Start Autoclicking (P1)
 
@@ -42,10 +42,10 @@
 
 **Independent Test Criteria**: App launches, settings configurable, clicking starts after delay when mouse stationary, stops on movement
 
-- [ ] T007 [P] Create GUI components for settings (rate, button, delay) in src/gui.rs
-- [ ] T008 [P] Implement autoclicker logic with mouse monitoring and delay timer in src/autoclicker.rs
-- [ ] T009 Integrate start button to initiate autoclicking workflow
-- [ ] T010 Add integration tests for US1 in tests/autoclicker.rs
+- [X] T007 [P] Create GUI components for settings (rate, button, delay) in src/gui.rs
+- [X] T008 [P] Implement autoclicker logic with mouse monitoring and delay timer in src/autoclicker.rs
+- [X] T009 Integrate start button to initiate autoclicking workflow
+- [X] T010 Add integration tests for US1 in tests/autoclicker.rs
 
 ## Phase 4: User Story 2 - Stop Autoclicking (P2)
 
@@ -55,8 +55,8 @@
 
 **Independent Test Criteria**: Stop button halts clicking immediately
 
-- [ ] T011 Implement stop button functionality in src/gui.rs
-- [ ] T012 Add tests for stop behavior in tests/autoclicker.rs
+- [X] T011 Implement stop button functionality in src/gui.rs
+- [X] T012 Add tests for stop behavior in tests/autoclicker.rs
 
 ## Phase 5: User Story 3 - Change Settings (P3)
 
@@ -66,16 +66,16 @@
 
 **Independent Test Criteria**: Settings update correctly and apply on next start
 
-- [ ] T013 Add settings modification UI in src/gui.rs
-- [ ] T014 Add tests for settings changes in tests/gui.rs
+- [X] T013 Add settings modification UI in src/gui.rs
+- [X] T014 Add tests for settings changes in tests/gui.rs
 
 ## Final Phase: Polish & Cross-Cutting Concerns
 
 **Purpose**: CI, documentation, and release preparation
 
-- [ ] T015 Create GitHub Actions workflow for CI testing and releases in .github/workflows/ci.yml
-- [ ] T016 Add GPL-3.0 license file and README.md with usage instructions
-- [ ] T017 Final integration testing and release verification
+- [X] T015 Create GitHub Actions workflow for CI testing and releases in .github/workflows/ci.yml
+- [X] T016 Add GPL-3.0 license file and README.md with usage instructions
+- [X] T017 Final integration testing and release verification
 
 ## Dependencies
 

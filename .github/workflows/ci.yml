@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, 001-autoclicker-app ]
+  pull_request:
+    branches: [ main ]
+  release:
+    types: [ published ]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+    - name: Cache dependencies
+      uses: Swatinem/rust-cache@v2
+    - name: Run tests
+      run: cargo test
+
+  release:
+    if: github.event_name == 'release'
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+    - name: Build release
+      run: cargo build --release
+    - name: Upload binaries
+      uses: actions/upload-artifact@v4
+      with:
+        name: win-autoclick-${{ github.event.release.tag_name }}
+        path: target/release/win-autoclick.exe

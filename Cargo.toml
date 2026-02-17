@@ -1,0 +1,9 @@
+[package]
+name = "win-autoclick"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+egui = "0.24"
+eframe = "0.24"
+windows = { version = "0.52", features = ["Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
