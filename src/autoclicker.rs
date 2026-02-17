@@ -13,10 +13,14 @@ impl Autoclicker {
     pub fn new(config: Configuration) -> Self {
         Self {
             state: AutoclickerState::Idle,
-            config,
+            config: config.clamped(),
             last_position: None,
             last_click: Instant::now(),
         }
+    }
+
+    pub fn set_config(&mut self, config: Configuration) {
+        self.config = config.clamped();
     }
 
     pub fn start(&mut self) {
@@ -82,7 +86,7 @@ impl Default for Autoclicker {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::models::{Configuration, AutoclickerState};
+    use crate::models::{AutoclickerState, Configuration, MouseButton};
 
     #[test]
     fn test_autoclicker_start() {
@@ -99,5 +103,17 @@ mod tests {
         autoclicker.start();
         autoclicker.stop();
         assert!(matches!(autoclicker.state, AutoclickerState::Stopped));
+    }
+
+    #[test]
+    fn test_autoclicker_set_config_clamps() {
+        let config = Configuration {
+            click_rate: 0,
+            mouse_button: MouseButton::Left,
+            stationary_delay: 1,
+        };
+        let mut autoclicker = Autoclicker::new(Configuration::default());
+        autoclicker.set_config(config);
+        assert_eq!(autoclicker.config.click_rate, 1);
     }
 }

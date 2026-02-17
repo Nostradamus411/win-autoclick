@@ -9,6 +9,7 @@ A simple and elegant autoclicker for Windows computers.
 - Stationary delay before autoclicking starts (minimum 1 second)
 - Automatic stop when mouse moves
 - Start/stop controls
+- Slider-driven click rate input keeps the numeric entry and slider in sync for fast adjustments while obeying the 1–500 cps bound.
 
 ## Installation
 
@@ -25,8 +26,8 @@ Download the latest release from the [Releases](https://github.com/Nostradamus41
 
 ## Usage
 
-1. Launch the application
-2. Set your desired click rate, mouse button, and delay
+1. Launch the application (it runs with only the GUI window, even when started from a command prompt, so closing the prompt does not shut it down)
+2. Set your desired click rate (via the synced slider/entry), mouse button, and delay
 3. Click "Start"
 4. Keep your mouse stationary for the delay period
 5. Autoclicking will begin and continue until you move the mouse or click "Stop"

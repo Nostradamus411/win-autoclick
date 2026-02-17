@@ -1,3 +1,5 @@
+#![windows_subsystem = "windows"]
+
 use eframe::egui;
 
 mod models;
@@ -33,7 +35,7 @@ impl eframe::App for MyApp {
 
         // Handle GUI events
         if self.gui.start_clicked {
-            self.autoclicker.config = self.gui.config.clone();
+            self.autoclicker.set_config(self.gui.config.clone());
             self.autoclicker.start();
             self.gui.reset_buttons();
         }

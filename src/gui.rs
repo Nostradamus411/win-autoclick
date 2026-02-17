@@ -21,10 +21,13 @@ impl Gui {
     pub fn show(&mut self, ui: &mut egui::Ui) {
         ui.heading("Win Autoclick Settings");
 
+        let mut click_rate = self.config.click_rate;
         ui.horizontal(|ui| {
             ui.label("Click Rate (1-500 cps):");
-            ui.add(egui::DragValue::new(&mut self.config.click_rate).clamp_range(1..=500));
+            ui.add(egui::DragValue::new(&mut click_rate).clamp_range(1..=500));
+            ui.add(egui::Slider::new(&mut click_rate, 1..=500).clamp_to_range(true));
         });
+        self.config.click_rate = click_rate.clamp(1, 500);
 
         ui.horizontal(|ui| {
             ui.label("Mouse Button:");
