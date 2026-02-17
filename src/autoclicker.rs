@@ -1,5 +1,5 @@
 use std::time::{Duration, Instant};
-use crate::models::{Configuration, AutoclickerState, MouseButton};
+use crate::models::{Configuration, AutoclickerState};
 use crate::mouse;
 
 pub struct Autoclicker {
@@ -65,5 +65,39 @@ impl Autoclicker {
             }
             _ => {}
         }
+    }
+}
+
+impl Default for Autoclicker {
+    fn default() -> Self {
+        Self {
+            state: AutoclickerState::Idle,
+            config: Configuration::default(),
+            last_position: None,
+            last_click: Instant::now(),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::models::{Configuration, AutoclickerState};
+
+    #[test]
+    fn test_autoclicker_start() {
+        let config = Configuration::default();
+        let mut autoclicker = Autoclicker::new(config);
+        autoclicker.start();
+        assert!(matches!(autoclicker.state, AutoclickerState::WaitingForStationary { .. }));
+    }
+
+    #[test]
+    fn test_autoclicker_stop() {
+        let config = Configuration::default();
+        let mut autoclicker = Autoclicker::new(config);
+        autoclicker.start();
+        autoclicker.stop();
+        assert!(matches!(autoclicker.state, AutoclickerState::Stopped));
     }
 }

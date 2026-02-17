@@ -23,7 +23,7 @@ impl Gui {
 
         ui.horizontal(|ui| {
             ui.label("Click Rate (1-500 cps):");
-            ui.add(egui::DragValue::new(&mut self.config.click_rate).range(1..=500));
+            ui.add(egui::DragValue::new(&mut self.config.click_rate).clamp_range(1..=500));
         });
 
         ui.horizontal(|ui| {
@@ -39,7 +39,7 @@ impl Gui {
 
         ui.horizontal(|ui| {
             ui.label("Stationary Delay (1+ seconds):");
-            ui.add(egui::DragValue::new(&mut self.config.stationary_delay).range(1..=60));
+            ui.add(egui::DragValue::new(&mut self.config.stationary_delay).clamp_range(1..=60));
         });
 
         ui.horizontal(|ui| {
@@ -55,5 +55,18 @@ impl Gui {
     pub fn reset_buttons(&mut self) {
         self.start_clicked = false;
         self.stop_clicked = false;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_gui_default() {
+        let gui = Gui::default();
+        assert_eq!(gui.config.click_rate, 10);
+        assert!(!gui.start_clicked);
+        assert!(!gui.stop_clicked);
     }
 }

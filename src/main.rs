@@ -1,18 +1,16 @@
 use eframe::egui;
-use std::sync::{Arc, Mutex};
 
 mod models;
 mod mouse;
 mod gui;
 mod autoclicker;
 
-use models::Configuration;
 use gui::Gui;
 use autoclicker::Autoclicker;
 
 fn main() -> Result<(), eframe::Error> {
     let options = eframe::NativeOptions {
-        initial_window_size: Some(egui::vec2(400.0, 300.0)),
+        viewport: egui::ViewportBuilder::default().with_inner_size(egui::vec2(400.0, 300.0)),
         ..Default::default()
     };
     eframe::run_native(
